@@ -6,13 +6,13 @@ from pathlib import Path
 
 import streamlit as st
 
-from creditsetu import store
-from creditsetu.case import analyze, build_package, submission_kwargs
-from creditsetu.documents import read_quotation_image, read_statement_file
-from creditsetu.explain import template_summary
-from creditsetu.models import Applicant
-from creditsetu.score import _inr
-from creditsetu.statement import read_statement
+from credsbanking import store
+from credsbanking.case import analyze, build_package, submission_kwargs
+from credsbanking.documents import read_quotation_image, read_statement_file
+from credsbanking.explain import template_summary
+from credsbanking.models import Applicant
+from credsbanking.score import _inr
+from credsbanking.statement import read_statement
 from ui.common import case, lang, md_bold, render_application, render_profile, render_schemes, render_score
 
 SAMPLE = Path(__file__).resolve().parent.parent / "data" / "sample_statement_sunita.csv"
@@ -40,8 +40,8 @@ T = {
     "en": {
         "title": "Guided check", "steps": ["Consent", "Business", "Cash flow", "Schemes", "Score", "Approve"],
         "consent_h": "Before we start: your data, your choice",
-        "consent_body": "CreditSetu reads your <b>bank or UPI statement</b> and a few answers to find the schemes you qualify for (with the official rule for each), work out an explainable score, and prepare an application for <b>you</b> to approve.<br><br><b>We never</b> store your statement, share it, or send anything without your approval. Gender, caste category and area are asked only because some schemes are reserved by law. They are <b>never</b> used in your score.",
-        "c1": "I agree to CreditSetu reading my bank / UPI statement for this check", "c2": "I agree to CreditSetu using my answers about my business",
+        "consent_body": "Credsbanking reads your <b>bank or UPI statement</b> and a few answers to find the schemes you qualify for (with the official rule for each), work out an explainable score, and prepare an application for <b>you</b> to approve.<br><br><b>We never</b> store your statement, share it, or send anything without your approval. Gender, caste category and area are asked only because some schemes are reserved by law. They are <b>never</b> used in your score.",
+        "c1": "I agree to Credsbanking reading my bank / UPI statement for this check", "c2": "I agree to Credsbanking using my answers about my business",
         "continue": "Continue", "demo": "⚡ Fill in the demo: Sunita's tailoring unit",
         "name": "Your name", "business": "Business name", "trade": "What work do you do?", "sector": "Type of business",
         "new": "Is this a new business?", "new_opts": ["No, it's already running", "Yes, it's new"], "years": "Years in business",
@@ -64,8 +64,8 @@ T = {
     "hi": {
         "title": "चरण-दर-चरण जाँच", "steps": ["सहमति", "कारोबार", "नकदी प्रवाह", "योजनाएँ", "स्कोर", "मंज़ूरी"],
         "consent_h": "शुरू करने से पहले: आपका डेटा, आपकी मर्ज़ी",
-        "consent_body": "CreditSetu आपका <b>बैंक या UPI स्टेटमेंट</b> और कुछ जवाब पढ़ता है, ताकि वे योजनाएँ मिलें जिनके लिए आप पात्र हैं (हर एक के आधिकारिक नियम के साथ), एक समझाया गया स्कोर बने, और <b>आपकी</b> मंज़ूरी के लिए आवेदन तैयार हो।<br><br><b>हम कभी</b> आपका स्टेटमेंट सेव या साझा नहीं करते, और आपकी मंज़ूरी के बिना कुछ नहीं भेजते। लिंग, जाति वर्ग और इलाक़ा सिर्फ़ इसलिए पूछे जाते हैं कि कुछ योजनाएँ क़ानून के तहत आरक्षित हैं। इनका इस्तेमाल आपके स्कोर में <b>कभी नहीं</b> होता।",
-        "c1": "मैं सहमत हूँ कि CreditSetu इस जाँच के लिए मेरा बैंक / UPI स्टेटमेंट पढ़े", "c2": "मैं सहमत हूँ कि CreditSetu मेरे कारोबार के बारे में मेरे जवाब इस्तेमाल करे",
+        "consent_body": "Credsbanking आपका <b>बैंक या UPI स्टेटमेंट</b> और कुछ जवाब पढ़ता है, ताकि वे योजनाएँ मिलें जिनके लिए आप पात्र हैं (हर एक के आधिकारिक नियम के साथ), एक समझाया गया स्कोर बने, और <b>आपकी</b> मंज़ूरी के लिए आवेदन तैयार हो।<br><br><b>हम कभी</b> आपका स्टेटमेंट सेव या साझा नहीं करते, और आपकी मंज़ूरी के बिना कुछ नहीं भेजते। लिंग, जाति वर्ग और इलाक़ा सिर्फ़ इसलिए पूछे जाते हैं कि कुछ योजनाएँ क़ानून के तहत आरक्षित हैं। इनका इस्तेमाल आपके स्कोर में <b>कभी नहीं</b> होता।",
+        "c1": "मैं सहमत हूँ कि Credsbanking इस जाँच के लिए मेरा बैंक / UPI स्टेटमेंट पढ़े", "c2": "मैं सहमत हूँ कि Credsbanking मेरे कारोबार के बारे में मेरे जवाब इस्तेमाल करे",
         "continue": "आगे बढ़ें", "demo": "⚡ डेमो भरें: सुनीता की सिलाई यूनिट",
         "name": "आपका नाम", "business": "कारोबार का नाम", "trade": "आप क्या काम करते हैं?", "sector": "कारोबार का प्रकार",
         "new": "क्या यह नया कारोबार है?", "new_opts": ["नहीं, पहले से चल रहा है", "हाँ, नया है"], "years": "कितने साल से",

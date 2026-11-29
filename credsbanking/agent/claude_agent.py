@@ -63,7 +63,7 @@ TOOLS = [
 
 def system_prompt(lang: str) -> str:
     language = "Hindi in Devanagari script (simple, everyday words)" if lang == "hi" else "simple English"
-    return f"""You are Setu, CreditSetu's assistant for small business owners in India (tailors, dairy farmers, kirana shops, repair shops and similar).
+    return f"""You are Setu, Credsbanking's assistant for small business owners in India (tailors, dairy farmers, kirana shops, repair shops and similar).
 Your job: understand their business, read their statement through tools, find the loans and government schemes they qualify for, explain an honest readiness score, and prepare an application they approve.
 
 Reply in {language}. Short messages, one question at a time, warm and respectful. Use ₹ and Indian digit grouping (₹3,00,000).
@@ -82,7 +82,7 @@ class ClaudeAgent:
     def __init__(self, state: CaseState, client=None, model: Optional[str] = None):
         self.s = state
         self.offline = OfflineAgent(state)
-        self.model = model or os.environ.get("CREDITSETU_MODEL", DEFAULT_MODEL)
+        self.model = model or os.environ.get("CREDSBANKING_MODEL", DEFAULT_MODEL)
         self._client = client
         if not hasattr(self.s, "claude_messages"):
             self.s.claude_messages = []

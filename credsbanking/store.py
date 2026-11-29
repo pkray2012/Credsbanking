@@ -4,7 +4,7 @@ Owners submit only files they have approved. Officers move a file through status
 and leave notes the owner can see. Every change is kept as an event, so the owner
 gets a timeline.
 
-The database path comes from ``CREDITSETU_DB`` (default ``.data/creditsetu.db``).
+The database path comes from ``CREDSBANKING_DB`` (default ``.data/credsbanking.db``).
 On Streamlit Community Cloud the disk is temporary, which is fine for a demo; a
 real deployment would point this at Postgres.
 """
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS events (
 
 
 def db_path() -> Path:
-    return Path(os.environ.get("CREDITSETU_DB", ".data/creditsetu.db"))
+    return Path(os.environ.get("CREDSBANKING_DB", ".data/credsbanking.db"))
 
 
 @contextmanager
@@ -76,7 +76,7 @@ def _now() -> str:
 
 def new_ref(rng: Optional[random.Random] = None) -> str:
     rng = rng or random.Random()
-    return "CS-" + datetime.now().strftime("%y%m") + "-" + "".join(rng.choices(string.digits, k=5))
+    return "CB-" + datetime.now().strftime("%y%m") + "-" + "".join(rng.choices(string.digits, k=5))
 
 
 def submit(*, business_name: str, owner_name: str, trade: str, district: str, state: str, amount: int,
@@ -94,7 +94,7 @@ def submit(*, business_name: str, owner_name: str, trade: str, district: str, st
              json.dumps(plan, ensure_ascii=False), file_json, draft_md, json.dumps(documents, ensure_ascii=False),
              "received", source))
         con.execute("INSERT INTO events (ref, at, status, note, actor) VALUES (?,?,?,?,?)",
-                    (ref, at, "received", "Owner-approved file received via CreditSetu.", "system"))
+                    (ref, at, "received", "Owner-approved file received via Credsbanking.", "system"))
     return ref
 
 

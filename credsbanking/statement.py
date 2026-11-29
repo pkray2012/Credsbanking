@@ -2,7 +2,7 @@
 
 Supports two layouts:
 
-1. CreditSetu's simple CSV: ``date, description, amount, type (CR/DR), mode, counterparty, balance``
+1. Credsbanking's simple CSV: ``date, description, amount, type (CR/DR), mode, counterparty, balance``
 2. A common Indian bank export: ``Date, Narration, Withdrawal Amt., Deposit Amt., Closing Balance``
    (column names are matched loosely, so similar exports work too)
 """

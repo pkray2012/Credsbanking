@@ -25,8 +25,8 @@ UNKNOWN = "unknown"
 
 
 def rules_path() -> Path:
-    """The rules file in use: ``CREDITSETU_RULES`` if set, else the bundled ``data/schemes.json``."""
-    return Path(os.environ.get("CREDITSETU_RULES") or DEFAULT_RULES)
+    """The rules file in use: ``CREDSBANKING_RULES`` if set, else the bundled ``data/schemes.json``."""
+    return Path(os.environ.get("CREDSBANKING_RULES") or DEFAULT_RULES)
 
 
 def load_rules(path: Optional[Path] = None) -> dict:

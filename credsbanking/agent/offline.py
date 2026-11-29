@@ -1,4 +1,4 @@
-"""Setu, the offline CreditSetu agent.
+"""Setu, the offline Credsbanking agent.
 
 A conversational agent that needs no API key. It gathers facts through chat (English,
 Hindi or Hinglish), reads documents, calls the same deterministic tools as the rest of
@@ -444,8 +444,8 @@ class OfflineAgent:
                      "business_proof": "कारोबार के पते का सबूत (किरायानामा या बिजली बिल)", "photo": "हाल की पासपोर्ट फ़ोटो",
                      "udyam": "उद्यम पंजीकरण प्रमाणपत्र (या उद्यम असिस्ट प्रमाणपत्र)", "quotation": "मशीन या माल का कोटेशन",
                      "vishwakarma_cert": "पीएम विश्वकर्मा प्रमाणपत्र और ट्रेनिंग पूरी होने का सबूत",
-                     "cashflow_summary": "आपके स्टेटमेंट से नकदी प्रवाह का सारांश (CreditSetu बनाएगा)",
-                     "project_report": "छोटी प्रोजेक्ट रिपोर्ट (CreditSetu ड्राफ़्ट बनाएगा)"}
+                     "cashflow_summary": "आपके स्टेटमेंट से नकदी प्रवाह का सारांश (Credsbanking बनाएगा)",
+                     "project_report": "छोटी प्रोजेक्ट रिपोर्ट (Credsbanking ड्राफ़्ट बनाएगा)"}
         rows = "\n".join(f"- {icon[i['status']]} {labels_hi.get(i['key'], i['label']) if self.s.lang == 'hi' else i['label']}"
                          for i in items)
         return [self._reply(t["docs"].format(rows=rows), quick=t["app_quick"] if self.s.stage == "application" else t["after_quick"])]

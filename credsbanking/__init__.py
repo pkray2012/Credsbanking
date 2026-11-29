@@ -1,4 +1,4 @@
-"""CreditSetu: a borrower-side agent that connects small businesses to formal credit and schemes.
+"""Credsbanking: a borrower-side agent that connects small businesses to formal credit and schemes.
 
 The core is deliberately deterministic:
 - ``statement``  reads a bank or UPI statement into transactions

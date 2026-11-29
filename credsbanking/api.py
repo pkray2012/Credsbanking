@@ -1,6 +1,6 @@
-"""CreditSetu REST API: the same engine as the app, for other channels.
+"""Credsbanking REST API: the same engine as the app, for other channels.
 
-A WhatsApp bot, an SHG federation's app, or a bank's own system can use CreditSetu
+A WhatsApp bot, an SHG federation's app, or a bank's own system can use Credsbanking
 without the Streamlit UI. The guarantees stay the same:
 
 - Eligibility only ever comes from the cited rule engine.
@@ -10,11 +10,11 @@ without the Streamlit UI. The guarantees stay the same:
 
 Run it::
 
-    creditsetu api                  # or: uvicorn creditsetu.api:app --reload
+    credsbanking api                  # or: uvicorn credsbanking.api:app --reload
 
 Interactive docs are at http://localhost:8000/docs.
 
-Officer endpoints are off unless ``CREDITSETU_OFFICER_TOKEN`` is set; callers then send
+Officer endpoints are off unless ``CREDSBANKING_OFFICER_TOKEN`` is set; callers then send
 ``Authorization: Bearer <token>``.
 """
 
@@ -130,9 +130,9 @@ def _public_application(app: dict) -> dict:
 
 
 def require_officer(authorization: Optional[str] = Header(None)) -> str:
-    token = os.environ.get("CREDITSETU_OFFICER_TOKEN", "")
+    token = os.environ.get("CREDSBANKING_OFFICER_TOKEN", "")
     if not token:
-        raise HTTPException(503, "Officer API is disabled. Set CREDITSETU_OFFICER_TOKEN to enable it.")
+        raise HTTPException(503, "Officer API is disabled. Set CREDSBANKING_OFFICER_TOKEN to enable it.")
     scheme, _, given = (authorization or "").partition(" ")
     if scheme.lower() != "bearer" or not hmac.compare_digest(given.strip(), token):
         raise HTTPException(401, "Missing or wrong officer token.", headers={"WWW-Authenticate": "Bearer"})
@@ -143,12 +143,12 @@ def require_officer(authorization: Optional[str] = Header(None)) -> str:
 
 def create_app() -> FastAPI:
     api = FastAPI(
-        title="CreditSetu API",
+        title="Credsbanking API",
         version=__version__,
         description="Cited scheme eligibility, cash-flow profiles and explainable readiness scores for "
                     "India's small businesses. Not financial advice; always confirm on the official scheme page.",
     )
-    origins = [o.strip() for o in os.environ.get("CREDITSETU_CORS_ORIGINS", "").split(",") if o.strip()]
+    origins = [o.strip() for o in os.environ.get("CREDSBANKING_CORS_ORIGINS", "").split(",") if o.strip()]
     if origins:
         api.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"])
 

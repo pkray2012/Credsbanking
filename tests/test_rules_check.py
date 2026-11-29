@@ -5,8 +5,8 @@ from datetime import date
 
 import pytest
 
-from creditsetu.rules_check import validate_rules
-from creditsetu.schemes import load_rules
+from credsbanking.rules_check import validate_rules
+from credsbanking.schemes import load_rules
 
 
 @pytest.fixture

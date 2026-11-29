@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🌉 CreditSetu
+# 🌉 Credsbanking
 
 ### The bridge between India's small businesses and the formal credit meant for them
 
-*Setu* (सेतु) means **bridge**.
+Meet **Setu** (सेतु, *bridge*), the Credsbanking assistant that speaks English, Hindi and Hinglish.
 
 [![SWoC Season 7](https://img.shields.io/badge/SWoC-Season%207-1D76DB?style=flat-square&logo=snowflake&logoColor=white)](https://www.swoc.in/)
 [![CI](https://github.com/sreerevanth/Credsbanking/actions/workflows/ci.yml/badge.svg)](https://github.com/sreerevanth/Credsbanking/actions/workflows/ci.yml)
@@ -17,7 +17,7 @@
 
 Open-source and part of **[Social Winter of Code Season 7](https://www.swoc.in/)** ❄️ · [Start contributing →](CONTRIBUTING.md)
 
-[What it does](#-what-creditsetu-does) · [Product tour](#-product-tour) · [How it works](#%EF%B8%8F-how-it-works) · [Run it](#-run-it) · [API & CLI](#-rest-api-and-cli) · [Deploy](DEPLOY.md) · [Responsible AI](#%EF%B8%8F-responsible-ai-by-design) · [Contribute](#%EF%B8%8F-contributing-swoc-season-7) · [Research](research/)
+[What it does](#-what-credsbanking-does) · [Product tour](#-product-tour) · [How it works](#%EF%B8%8F-how-it-works) · [Run it](#-run-it) · [API & CLI](#-rest-api-and-cli) · [Deploy](DEPLOY.md) · [Responsible AI](#%EF%B8%8F-responsible-ai-by-design) · [Contribute](#%EF%B8%8F-contributing-swoc-season-7) · [Research](research/)
 
 </div>
 
@@ -36,9 +36,9 @@ India's small businesses (tailors, fabricators, dairy units, SHG enterprises) of
 
 *Source: hackathon problem statement 3.2.* SIDBI puts the MSME sector's addressable credit gap at **about ₹30 lakh crore**, widest for women-owned businesses. More in [research/01-problem-analysis.md](research/01-problem-analysis.md).
 
-## 💡 What CreditSetu does
+## 💡 What Credsbanking does
 
-CreditSetu is a **borrower-side agent** with a **lender-side workspace**. One product, both sides of the loan:
+Credsbanking is a **borrower-side agent** with a **lender-side workspace**. One product, both sides of the loan:
 
 | For the business owner | For the bank |
 |---|---|
@@ -103,7 +103,7 @@ git clone https://github.com/sreerevanth/Credsbanking.git
 cd Credsbanking
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-pip install -e .                                     # adds the `creditsetu` command
+pip install -e .                                     # adds the `credsbanking` command
 streamlit run app.py
 ```
 
@@ -117,14 +117,14 @@ pytest -q
 ruff check .
 ```
 
-**Optional settings** (see [`.env.example`](.env.example)): `CREDITSETU_OFFICER_PIN` locks the bank workspace behind a PIN, `CREDITSETU_OFFICER_TOKEN` turns on the officer API, `CREDITSETU_RULES` points at a different rules file, and `CREDITSETU_DB` sets where applications are stored.
+**Optional settings** (see [`.env.example`](.env.example)): `CREDSBANKING_OFFICER_PIN` locks the bank workspace behind a PIN, `CREDSBANKING_OFFICER_TOKEN` turns on the officer API, `CREDSBANKING_RULES` points at a different rules file, and `CREDSBANKING_DB` sets where applications are stored.
 
 ## 🔌 REST API and CLI
 
 The same engine runs without the UI, so a **WhatsApp bot, an SHG federation's app or a bank's own system** can use it.
 
 ```bash
-creditsetu api --reload          # interactive docs at http://localhost:8000/docs
+credsbanking api --reload          # interactive docs at http://localhost:8000/docs
 ```
 
 | Endpoint | What it does |
@@ -136,7 +136,7 @@ creditsetu api --reload          # interactive docs at http://localhost:8000/doc
 | `POST /v1/analyze` | Profile + scheme results + plan + explainable readiness score |
 | `POST /v1/applications` | Send a file to the bank queue. **Refused unless `owner_approved: true`** |
 | `GET /v1/applications/{ref}` | Owner-side tracking: status, officer note, timeline |
-| `GET/PATCH /v1/officer/applications…` | Officer queue and status updates. Off unless `CREDITSETU_OFFICER_TOKEN` is set; send `Authorization: Bearer <token>` |
+| `GET/PATCH /v1/officer/applications…` | Officer queue and status updates. Off unless `CREDSBANKING_OFFICER_TOKEN` is set; send `Authorization: Bearer <token>` |
 
 ```bash
 curl -s localhost:8000/v1/eligibility -H 'content-type: application/json' \
@@ -146,32 +146,32 @@ curl -s localhost:8000/v1/eligibility -H 'content-type: application/json' \
 The **CLI** gives the same answers in a terminal:
 
 ```bash
-creditsetu schemes                                   # every scheme and its sources
-creditsetu check --trade tailor --amount 300000 --existing --age 34 --no-default \
+credsbanking schemes                                   # every scheme and its sources
+credsbanking check --trade tailor --amount 300000 --existing --age 34 --no-default \
                  --statement data/sample_statement_sunita.csv          # add --lang hi or --json
-creditsetu rules validate                            # check data/schemes.json (CI runs this too)
+credsbanking rules validate                            # check data/schemes.json (CI runs this too)
 ```
 
 **Deploy a free public link:** see [DEPLOY.md](DEPLOY.md) (Streamlit Community Cloud in about 5 minutes; Docker and Hugging Face Spaces also covered).
 
 ## 🛡️ Responsible AI by design
 
-| The brief's constraint | How CreditSetu meets it | Proof |
+| The brief's constraint | How Credsbanking meets it | Proof |
 |---|---|---|
-| **Every eligibility claim cites its source** | Each criterion in `data/schemes.json` carries an official URL; unknown facts give **"needs info"**, never a guess. The agent can only relay tool results. | [`schemes.py`](creditsetu/schemes.py), [`test_engine.py`](tests/test_engine.py) |
-| **Fair, explainable risk assessment** | The score function **has no parameter** for gender, caste, religion or region. A test runs every combination and fails if the score moves. Each factor states what it measured and how to improve it. | [`score.py`](creditsetu/score.py), [`test_fairness.py`](tests/test_fairness.py) |
-| **Financial data only with consent** | Statements and photos are processed in the session (OCR runs on the device). Nothing is stored until the owner approves. Gender/category are not shared with the bank. | [`documents.py`](creditsetu/documents.py), [`application.py`](creditsetu/application.py) |
-| **The owner approves every application** | Submit exists only behind an approval checkbox and button, never as an agent tool. | [`ui/common.py`](ui/common.py), [`claude_agent.py`](creditsetu/agent/claude_agent.py) |
+| **Every eligibility claim cites its source** | Each criterion in `data/schemes.json` carries an official URL; unknown facts give **"needs info"**, never a guess. The agent can only relay tool results. | [`schemes.py`](credsbanking/schemes.py), [`test_engine.py`](tests/test_engine.py) |
+| **Fair, explainable risk assessment** | The score function **has no parameter** for gender, caste, religion or region. A test runs every combination and fails if the score moves. Each factor states what it measured and how to improve it. | [`score.py`](credsbanking/score.py), [`test_fairness.py`](tests/test_fairness.py) |
+| **Financial data only with consent** | Statements and photos are processed in the session (OCR runs on the device). Nothing is stored until the owner approves. Gender/category are not shared with the bank. | [`documents.py`](credsbanking/documents.py), [`application.py`](credsbanking/application.py) |
+| **The owner approves every application** | Submit exists only behind an approval checkbox and button, never as an agent tool. | [`ui/common.py`](ui/common.py), [`claude_agent.py`](credsbanking/agent/claude_agent.py) |
 
 **Honest limits:** score weights are judgement-based and **not yet calibrated** on repayment data (the app says so). Scheme rules were checked in November 2026 and need upkeep; PMEGP's continuation after March 2026 is flagged *verify*. The bank workspace is a demo with no login.
 
 ## 🗂️ Project structure
 
 ```
-CreditSetu/
+Credsbanking/
 ├── app.py                     # Entry point: navigation, language, AI mode
 ├── ui/                        # Pages: home, chat, guided, track, officer + shared cards
-├── creditsetu/
+├── credsbanking/
 │   ├── agent/
 │   │   ├── nlu.py             # English / Hindi / Hinglish understanding (amounts, trades, yes/no)
 │   │   ├── offline.py         # Setu offline agent: dialogue, follow-ups, tool calls
@@ -185,7 +185,7 @@ CreditSetu/
 │   ├── case.py                # One pipeline shared by chat, guided flow and seeding
 │   ├── store.py               # SQLite application store + status events
 │   ├── api.py                 # REST API (FastAPI) for other channels
-│   ├── cli.py                 # `creditsetu` command line
+│   ├── cli.py                 # `credsbanking` command line
 │   ├── rules_check.py         # Validator for data/schemes.json
 │   ├── demo_seed.py           # Six fictional businesses for the bank queue
 │   └── synthetic.py           # Synthetic statement generator
@@ -228,7 +228,7 @@ Full rules with sources: [research/02-scheme-rules.md](research/02-scheme-rules.
 
 ## ❄️ Contributing (SWoC Season 7)
 
-CreditSetu is a **Social Winter of Code Season 7** project. Issues are graded like the SWoC trail:
+Credsbanking is a **Social Winter of Code Season 7** project. Issues are graded like the SWoC trail:
 
 | Label | Tier | Points |
 |---|---|---|
@@ -248,7 +248,7 @@ Good places to help: **new Indian languages**, **more bank statement formats**, 
 
 ## ⚠️ Disclaimer
 
-CreditSetu is an open-source project, not financial advice and not a lender. Scheme rules are simplified from official sources as of November 2026 and can change; always confirm on the official scheme page or with your bank. All names, businesses, statements and documents in the demo are fictional.
+Credsbanking is an open-source project, not financial advice and not a lender. Scheme rules are simplified from official sources as of November 2026 and can change; always confirm on the official scheme page or with your bank. All names, businesses, statements and documents in the demo are fictional.
 
 ---
 

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import streamlit as st
 
-from creditsetu.agent.claude_agent import ClaudeAgent
-from creditsetu.agent.offline import OfflineAgent
-from creditsetu.documents import read_quotation_image, read_statement_file
+from credsbanking.agent.claude_agent import ClaudeAgent
+from credsbanking.agent.offline import OfflineAgent
+from credsbanking.documents import read_quotation_image, read_statement_file
 from ui.common import api_key, case, lang, render_application, render_profile, render_schemes, render_score, u
 
 TEXT = {

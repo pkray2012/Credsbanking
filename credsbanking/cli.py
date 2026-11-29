@@ -1,13 +1,13 @@
-"""``creditsetu`` command line: check schemes, validate rules, run the API.
+"""``credsbanking`` command line: check schemes, validate rules, run the API.
 
 Examples::
 
-    creditsetu schemes
-    creditsetu check --trade tailor --amount 300000 --existing --age 34 --no-default
-    creditsetu check --trade tailor --amount 300000 --existing --statement data/sample_statement_sunita.csv
-    creditsetu check ... --lang hi --json
-    creditsetu rules validate [path/to/schemes.json]
-    creditsetu api --port 8000
+    credsbanking schemes
+    credsbanking check --trade tailor --amount 300000 --existing --age 34 --no-default
+    credsbanking check --trade tailor --amount 300000 --existing --statement data/sample_statement_sunita.csv
+    credsbanking check ... --lang hi --json
+    credsbanking rules validate [path/to/schemes.json]
+    credsbanking api --port 8000
 """
 
 from __future__ import annotations
@@ -38,11 +38,11 @@ def _tri(parser: argparse.ArgumentParser, name: str, help_yes: str, help_no: str
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="creditsetu", description="CreditSetu: cited scheme checks and loan readiness.")
-    p.add_argument("--version", action="version", version=f"creditsetu {__version__}")
+    p = argparse.ArgumentParser(prog="credsbanking", description="Credsbanking: cited scheme checks and loan readiness.")
+    p.add_argument("--version", action="version", version=f"credsbanking {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    s = sub.add_parser("schemes", help="List the schemes CreditSetu knows, with their sources")
+    s = sub.add_parser("schemes", help="List the schemes Credsbanking knows, with their sources")
     s.add_argument("--json", action="store_true")
 
     c = sub.add_parser("check", help="Check scheme eligibility (and readiness, with a statement)")
@@ -167,7 +167,7 @@ def cmd_api(args: argparse.Namespace, out) -> int:
     except ImportError:
         out.write("The API needs extra packages: pip install -r requirements.txt\n")
         return 2
-    uvicorn.run("creditsetu.api:app", host=args.host, port=args.port, reload=args.reload)
+    uvicorn.run("credsbanking.api:app", host=args.host, port=args.port, reload=args.reload)
     return 0
 
 

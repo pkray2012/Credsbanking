@@ -84,7 +84,7 @@ def llm_summary(results: list[SchemeResult], plan: list[dict], score: ReadinessS
     }
     language = "simple Hindi (Devanagari script)" if lang == "hi" else "simple English"
     prompt = (
-        "You are CreditSetu, helping a small business owner in India understand their loan options.\n"
+        "You are Credsbanking, helping a small business owner in India understand their loan options.\n"
         f"Write a short, warm explanation in {language}, under 150 words, for someone who is not used to banking terms.\n"
         "Rules: use ONLY the facts in the JSON below. Do not add schemes, numbers or rules that are not there. "
         "Mention each scheme's result and keep its source link. End by saying the owner decides and nothing is submitted without approval.\n\n"
@@ -93,7 +93,7 @@ def llm_summary(results: list[SchemeResult], plan: list[dict], score: ReadinessS
     try:
         client = anthropic.Anthropic()
         msg = client.messages.create(
-            model=os.environ.get("CREDITSETU_MODEL", "claude-sonnet-5-5"),
+            model=os.environ.get("CREDSBANKING_MODEL", "claude-sonnet-5-5"),
             max_tokens=600,
             messages=[{"role": "user", "content": prompt}],
         )

@@ -1,6 +1,6 @@
 # Security and privacy policy
 
-CreditSetu handles bank statements and loan files, so we take security and privacy
+Credsbanking handles bank statements and loan files, so we take security and privacy
 problems seriously.
 
 ## Reporting a vulnerability
@@ -19,7 +19,7 @@ We will credit you in the release notes unless you'd rather stay anonymous.
 - Ways to submit a file to the bank queue without the owner's approval.
 - Ways for protected attributes (gender, caste category, religion, region) to reach the
   readiness score or the loan file where no scheme requires them.
-- Bypassing the officer PIN (`CREDITSETU_OFFICER_PIN`) or the officer API token.
+- Bypassing the officer PIN (`CREDSBANKING_OFFICER_PIN`) or the officer API token.
 - Injection, path traversal, or unsafe parsing of uploaded statements and images.
 - Secrets (API keys) leaking into logs, the UI or the loan file.
 

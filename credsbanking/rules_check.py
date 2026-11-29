@@ -1,11 +1,11 @@
 """Validate ``data/schemes.json`` so a bad edit can never reach users.
 
-Every scheme rule CreditSetu shows must be well-formed and cite an official source.
+Every scheme rule Credsbanking shows must be well-formed and cite an official source.
 This module checks the structure; ``tests/test_rules_check.py`` and CI run it on
 every pull request, and contributors can run it locally::
 
-    creditsetu rules validate            # checks the bundled data/schemes.json
-    creditsetu rules validate my.json    # checks another file
+    credsbanking rules validate            # checks the bundled data/schemes.json
+    credsbanking rules validate my.json    # checks another file
 
 ``validate_rules`` returns two lists: **errors** (the file is unsafe to use) and
 **warnings** (it works, but something is missing, such as a Hindi translation).

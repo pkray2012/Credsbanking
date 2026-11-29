@@ -1,4 +1,4 @@
-"""Draft a loan file for the owner to review. CreditSetu never submits on its own."""
+"""Draft a loan file for the owner to review. Credsbanking never submits on its own."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from datetime import date
 from .models import Applicant, CashFlowProfile, ReadinessScore, SchemeResult
 from .score import _inr
 
-# Documents lenders typically ask for on a micro loan. "auto" items are produced by CreditSetu.
+# Documents lenders typically ask for on a micro loan. "auto" items are produced by Credsbanking.
 BASE_DOCUMENTS = [
     ("aadhaar", "Aadhaar card (identity and address)"),
     ("pan", "PAN card"),
@@ -20,8 +20,8 @@ BASE_DOCUMENTS = [
     ("quotation", "Quotation for machines or stock to be bought"),
 ]
 AUTO_DOCUMENTS = [
-    ("cashflow_summary", "Cash-flow summary from your statement (made by CreditSetu)"),
-    ("project_report", "Short project report (draft made by CreditSetu)"),
+    ("cashflow_summary", "Cash-flow summary from your statement (made by Credsbanking)"),
+    ("project_report", "Short project report (draft made by Credsbanking)"),
 ]
 
 
@@ -48,7 +48,7 @@ def draft_application(applicant: Applicant, profile: CashFlowProfile, score: Rea
     lines = [
         f"# Loan application draft – {a.business_name or 'My business'}",
         "",
-        f"*Prepared with CreditSetu on {today}. Draft for the owner to review. Not submitted.*",
+        f"*Prepared with Credsbanking on {today}. Draft for the owner to review. Not submitted.*",
         "",
         "## 1. Applicant and business",
         f"- **Owner:** {a.owner_name or '[name]'}",
@@ -114,7 +114,7 @@ def draft_application(applicant: Applicant, profile: CashFlowProfile, score: Rea
         "",
         "## 6. Owner's declaration",
         "I have reviewed this draft. The information is true to the best of my knowledge. "
-        "I consented to CreditSetu reading my statement for this purpose only.",
+        "I consented to Credsbanking reading my statement for this purpose only.",
         "",
         "Signature: ____________________    Date: ____________",
     ]
@@ -125,7 +125,7 @@ def loan_file_json(applicant: Applicant, profile: CashFlowProfile, score: Readin
                    plan: list[dict], results: list[SchemeResult]) -> str:
     """Machine-readable loan file a lender's system could ingest."""
     payload = {
-        "generated_by": "CreditSetu prototype",
+        "generated_by": "Credsbanking prototype",
         "generated_on": date.today().isoformat(),
         "applicant": {k: v for k, v in asdict(applicant).items()
                       if k not in {"gender", "social_category"}},  # shared only where a scheme needs it
