@@ -4,6 +4,9 @@
 import { test, expect } from '@playwright/test';
 
 const HIDE_WEBGL = '[data-fx] canvas, canvas { visibility: hidden !important; }';
+// Raster screenshots and animated mocks scale a little differently between machines: mask them in these
+// sections (their layout, text and frames are still compared; images are checked in landing.spec).
+const MASKS = { '#how': '.mo-pc__visual img', '#fair': '.panel .stage' };
 const SECTIONS = ['#bank', '#how', '#fair', '#contribute', '#faq', '#developers', 'footer.closing'];
 
 test.beforeEach(async ({ page }) => {
@@ -27,6 +30,7 @@ for (const sel of SECTIONS) {
     await page.waitForTimeout(400);
     await expect(el).toHaveScreenshot(`${sel.replace(/[#.]/g, '').replace(/\s+/g, '-')}.png`, {
       style: HIDE_WEBGL,
+      mask: MASKS[sel] ? [page.locator(MASKS[sel])] : [],
     });
   });
 }
