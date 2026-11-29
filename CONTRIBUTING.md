@@ -206,6 +206,10 @@ These protect real users. PRs that break them won't be merged, however good the 
 3. Add words for trades, amounts and yes/no to `credsbanking/agent/nlu.py`, with tests in
    `tests/test_agent.py`.
 
+### Working on the landing page
+
+The page lives in `site/` (plain HTML and CSS, no build step). Run `cd site && npm ci && npx playwright install chromium && npm test`. If you change how the page looks on purpose, run `npm run test:update` and commit the new screenshots in `site/tests/__screenshots__/` with your PR. Reviewers compare them.
+
 ### Project layout
 
 See the [Project structure](README.md#%EF%B8%8F-project-structure) section of the README.

@@ -8,6 +8,7 @@ Meet **Setu** (सेतु, *bridge*), the Credsbanking assistant that speaks E
 
 [![SWoC Season 7](https://img.shields.io/badge/SWoC-Season%207-1D76DB?style=flat-square&logo=snowflake&logoColor=white)](https://www.swoc.in/)
 [![CI](https://github.com/sreerevanth/Credsbanking/actions/workflows/ci.yml/badge.svg)](https://github.com/sreerevanth/Credsbanking/actions/workflows/ci.yml)
+[![Landing page](https://github.com/sreerevanth/Credsbanking/actions/workflows/pages.yml/badge.svg)](https://sreerevanth.github.io/Credsbanking/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16233F?style=flat-square)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-16233F?style=flat-square&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/app-Streamlit-E8A33D?style=flat-square&logo=streamlit&logoColor=white)
@@ -15,7 +16,7 @@ Meet **Setu** (सेतु, *bridge*), the Credsbanking assistant that speaks E
 ![Tests](https://img.shields.io/badge/tests-63%20passing-23694A?style=flat-square)
 ![Agent](https://img.shields.io/badge/agent-offline%20%2B%20Claude-22335C?style=flat-square)
 
-Open-source and part of **[Social Winter of Code Season 7](https://www.swoc.in/)** ❄️ · [Start contributing →](CONTRIBUTING.md)
+Open-source and part of **[Social Winter of Code Season 7](https://www.swoc.in/)** ❄️ · [Landing page](https://sreerevanth.github.io/Credsbanking/) · [Start contributing →](CONTRIBUTING.md)
 
 [What it does](#-what-credsbanking-does) · [Product tour](#-product-tour) · [How it works](#%EF%B8%8F-how-it-works) · [Run it](#-run-it) · [API & CLI](#-rest-api-and-cli) · [Deploy](DEPLOY.md) · [Responsible AI](#%EF%B8%8F-responsible-ai-by-design) · [Contribute](#%EF%B8%8F-contributing-swoc-season-7) · [Research](research/)
 
@@ -119,6 +120,17 @@ ruff check .
 
 **Optional settings** (see [`.env.example`](.env.example)): `CREDSBANKING_OFFICER_PIN` locks the bank workspace behind a PIN, `CREDSBANKING_OFFICER_TOKEN` turns on the officer API, `CREDSBANKING_RULES` points at a different rules file, and `CREDSBANKING_DB` sets where applications are stored.
 
+## 🌐 Landing page
+
+[`site/`](site/) is a static landing page, deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) after its Playwright tests pass. The tests cover links, images, keyboard use, an axe accessibility scan, and screenshot comparisons at desktop, tablet and phone widths.
+
+```bash
+cd site
+npm ci && npx playwright install chromium
+npm test                 # serves the folder on :4173 and runs every check
+npm run test:update      # refresh screenshots after an intended visual change
+```
+
 ## 🔌 REST API and CLI
 
 The same engine runs without the UI, so a **WhatsApp bot, an SHG federation's app or a bank's own system** can use it.
@@ -192,7 +204,8 @@ Credsbanking/
 ├── data/                      # schemes.json + synthetic statement (CSV/PDF) + quotation photo
 ├── tests/                     # 63 tests
 ├── research/                  # Problem, scheme rules, users, landscape, design decisions
-├── .github/                   # CI, label config, issue and PR templates
+├── site/                      # Landing page (static) + Playwright tests, deployed to GitHub Pages
+├── .github/                   # CI, Pages deploy, label config, issue and PR templates
 ├── CONTRIBUTING.md · CODE_OF_CONDUCT.md · SECURITY.md · LICENSE
 ├── DEPLOY.md · Dockerfile · packages.txt · pyproject.toml
 └── docs/screenshots/
