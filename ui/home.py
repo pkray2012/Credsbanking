@@ -5,14 +5,15 @@ from __future__ import annotations
 import streamlit as st
 
 from credsbanking import store
+from credsbanking.assistants import assistant_name
 from ui.common import lang
 
 TEXT = {
     "en": {
         "eyebrow": "FOR INDIA'S 7 CRORE+ SMALL BUSINESSES",
         "title": "Creds<span class='acc'>banking</span>: the bridge to formal credit",
-        "sub": "Tell Setu about your business and share your bank statement. In minutes you get the loans and government schemes you qualify for, each with its official rule, an honest readiness score, and an application you approve.",
-        "cta_chat": "💬 Chat with Setu", "cta_demo": "⚡ See the 60-second demo", "cta_guided": "🧭 Guided check",
+        "sub": f"Tell {assistant_name('en')} about your business and share your bank statement. In minutes you get the loans and government schemes you qualify for, each with its official rule, an honest readiness score, and an application you approve.",
+        "cta_chat": f"💬 Chat with {assistant_name('en')}", "cta_demo": "⚡ See the 60-second demo", "cta_guided": "🧭 Guided check",
         "stats": [("70–80%", "of schemes small businesses qualify for are missed"), ("24–36%", "interest charged by moneylenders"),
                   ("₹30 lakh cr", "MSME credit gap (SIDBI)"), ("5%", "PM Vishwakarma rate many artisans never hear about")],
         "how": "How it works",
@@ -33,8 +34,8 @@ TEXT = {
     "hi": {
         "eyebrow": "भारत के 7 करोड़ से ज़्यादा छोटे कारोबारों के लिए",
         "title": "Creds<span class='acc'>banking</span>: औपचारिक लोन तक पहुँचने का पुल",
-        "sub": "सेतु को अपने कारोबार के बारे में बताइए और बैंक स्टेटमेंट दीजिए। कुछ ही मिनटों में आपको वे लोन और सरकारी योजनाएँ मिलेंगी जिनके लिए आप पात्र हैं, हर एक के आधिकारिक नियम के साथ, एक ईमानदार तैयारी स्कोर, और एक आवेदन जिसे आप मंज़ूर करते हैं।",
-        "cta_chat": "💬 सेतु से बात करें", "cta_demo": "⚡ 60 सेकंड का डेमो देखें", "cta_guided": "🧭 चरण-दर-चरण जाँच",
+        "sub": f"{assistant_name('hi', native=True)} को अपने कारोबार के बारे में बताइए और बैंक स्टेटमेंट दीजिए। कुछ ही मिनटों में आपको वे लोन और सरकारी योजनाएँ मिलेंगी जिनके लिए आप पात्र हैं, हर एक के आधिकारिक नियम के साथ, एक ईमानदार तैयारी स्कोर, और एक आवेदन जिसे आप मंज़ूर करते हैं।",
+        "cta_chat": f"💬 {assistant_name('hi', native=True)} से बात करें", "cta_demo": "⚡ 60 सेकंड का डेमो देखें", "cta_guided": "🧭 चरण-दर-चरण जाँच",
         "stats": [("70–80%", "योजनाएँ जिनके लिए छोटे कारोबारी पात्र हैं, छूट जाती हैं"), ("24–36%", "साहूकारों का ब्याज"),
                   ("₹30 लाख करोड़", "MSME लोन की कमी (SIDBI)"), ("5%", "पीएम विश्वकर्मा की ब्याज दर, जिसके बारे में कई कारीगर नहीं जानते")],
         "how": "यह कैसे काम करता है",

@@ -4,7 +4,7 @@
 
 ### The bridge between India's small businesses and the formal credit meant for them
 
-Meet **Setu** (सेतु, *bridge*), the Credsbanking assistant that speaks English, Hindi and Hinglish.
+Meet **Maya** (English) and **Asha** (आशा, Hindi and Hinglish), the Credsbanking assistants. Thirteen more, one per Indian language, [are on the way](#-assistants-in-15-languages).
 
 [![SWoC Season 7](https://img.shields.io/badge/SWoC-Season%207-1D76DB?style=flat-square&logo=snowflake&logoColor=white)](https://www.swoc.in/)
 [![CI](https://github.com/sreerevanth/Credsbanking/actions/workflows/ci.yml/badge.svg)](https://github.com/sreerevanth/Credsbanking/actions/workflows/ci.yml)
@@ -13,7 +13,7 @@ Meet **Setu** (सेतु, *bridge*), the Credsbanking assistant that speaks E
 ![Python](https://img.shields.io/badge/Python-3.10%2B-16233F?style=flat-square&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/app-Streamlit-E8A33D?style=flat-square&logo=streamlit&logoColor=white)
 ![Languages](https://img.shields.io/badge/English%20%7C%20हिन्दी-full%20UI-8F5410?style=flat-square)
-![Tests](https://img.shields.io/badge/tests-63%20passing-23694A?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-68%20passing-23694A?style=flat-square)
 ![Agent](https://img.shields.io/badge/agent-offline%20%2B%20Claude-22335C?style=flat-square)
 
 Open-source and part of **[Social Winter of Code Season 7](https://www.swoc.in/)** ❄️ · [Landing page](https://sreerevanth.github.io/Credsbanking/) · [Start contributing →](CONTRIBUTING.md)
@@ -43,18 +43,18 @@ Credsbanking is a **borrower-side agent** with a **lender-side workspace**. One 
 
 | For the business owner | For the bank |
 |---|---|
-| 💬 **Chat with Setu** in English, Hindi or Hinglish: *"मैं दर्जी हूँ, तीन लाख चाहिए"* | 🏦 **Officer workspace** with a queue of complete, owner-approved files |
+| 💬 **Chat with Maya or Asha** in English, Hindi or Hinglish: *"मैं दर्जी हूँ, तीन लाख चाहिए"* | 🏦 **Officer workspace** with a queue of complete, owner-approved files |
 | 📎 **Upload a PDF bank statement** or a **photo of a quotation**: read on the device, never stored | 📊 Cash-flow summary, readiness score with reasons, scheme fit with sources |
 | 🔗 **Every scheme result cites its official rule**: MUDRA, PM Vishwakarma, PMEGP, Stand-Up India, CGFMU, CGTMSE | ✅ Document checklist: see at a glance what's missing |
 | ⚖️ **Explainable readiness score** with concrete fixes ("register on Udyam: +10") | 🔁 One-click status updates and notes, **which the owner sees instantly** |
 | ✍️ **Ready-made application** sent only when the owner presses **Approve** | 📥 Machine-readable JSON loan file for core banking systems |
 | 📦 **Track the application** with a live timeline | |
 
-**The "aha" in the demo:** Sunita, a tailor, asks for ₹3 lakh. Setu finds she fits **MUDRA Kishore**, and that as a tailor she's also likely eligible for **PM Vishwakarma**, a collateral-free loan at **5%** most artisans have never heard of. It explains why **Stand-Up India** and **PMEGP** are *not* a fit, plans the cheapest mix, drafts the file, and sends it to the bank once she approves.
+**The "aha" in the demo:** Sunita, a tailor, asks for ₹3 lakh. Maya finds she fits **MUDRA Kishore**, and that as a tailor she's also likely eligible for **PM Vishwakarma**, a collateral-free loan at **5%** most artisans have never heard of. It explains why **Stand-Up India** and **PMEGP** are *not* a fit, plans the cheapest mix, drafts the file, and sends it to the bank once she approves.
 
 ## 🎬 Product tour
 
-| Home | Chat with Setu |
+| Home | Chat with Maya |
 |---|---|
 | ![Home](docs/screenshots/home.png) | ![Chat](docs/screenshots/chat.png) |
 | **Every scheme with its source** | **Full Hindi experience** |
@@ -70,7 +70,7 @@ Credsbanking is a **borrower-side agent** with a **lender-side workspace**. One 
 
 ```mermaid
 flowchart LR
-    O[Owner<br/>chat · Hindi/English] --> A{Setu agent<br/>offline or Claude}
+    O[Owner<br/>chat · Hindi/English] --> A{Assistant: Maya · Asha<br/>offline or Claude}
     D[PDF / CSV statement<br/>quotation photo] --> R[Document readers<br/>pdfplumber · on-device OCR]
     R --> A
     A -->|tools| P[Cash-flow profile]
@@ -86,7 +86,7 @@ flowchart LR
     Q --> T[Owner tracking]
 ```
 
-**The agent never decides eligibility.** Setu (offline or Claude) talks to the owner and calls tools, but eligibility comes only from the cited rule engine, the score only from the score function, and **submission is not a tool at all**: only the owner's *Approve* button can send a file.
+**The agent never decides eligibility.** The assistant (offline or Claude) talks to the owner and calls tools, but eligibility comes only from the cited rule engine, the score only from the score function, and **submission is not a tool at all**: only the owner's *Approve* button can send a file.
 
 ### Two agent modes
 
@@ -119,6 +119,30 @@ ruff check .
 ```
 
 **Optional settings** (see [`.env.example`](.env.example)): `CREDSBANKING_OFFICER_PIN` locks the bank workspace behind a PIN, `CREDSBANKING_OFFICER_TOKEN` turns on the officer API, `CREDSBANKING_RULES` points at a different rules file, and `CREDSBANKING_DB` sets where applications are stored.
+
+## 🗣️ Assistants in 15 languages
+
+Each language has its own named assistant, all defined in [`data/assistants.json`](data/assistants.json). Change a name there and the app, the agent prompts and the tests follow.
+
+| Language | Assistant | Status |
+|---|---|---|
+| English · English | **Maya** (Maya) | ✅ Text now |
+| Hindi · हिन्दी | **Asha** (आशा) | ✅ Text now |
+| Bengali · বাংলা | **Arjo** (আর্য) | Planned |
+| Marathi · मराठी | **Gauri** (गौरी) | Planned |
+| Gujarati · ગુજરાતી | **Hetal** (હેતલ) | Planned |
+| Punjabi · ਪੰਜਾਬੀ | **Gurpreet** (ਗੁਰਪ੍ਰੀਤ) | Planned |
+| Tamil · தமிழ் | **Kathir** (கதிர்) | Planned |
+| Telugu · తెలుగు | **Lasya** (లాస్య) | Planned |
+| Kannada · ಕನ್ನಡ | **Kiran** (ಕಿರಣ್) | Planned |
+| Malayalam · മലയാളം | **Nila** (നില) | Planned |
+| Odia · ଓଡ଼ିଆ | **Lipi** (ଲିପି) | Planned |
+| Assamese · অসমীয়া | **Jonali** (জোনালী) | Planned |
+| Urdu · اردو | **Zoya** (زویا) | Planned |
+| Nepali · नेपाली | **Bibek** (बिबेक) | Planned |
+| Sindhi · سنڌي | **Sameer** (سمير) | Planned |
+
+Voices for every assistant are planned with [ElevenLabs](https://elevenlabs.io/) in [#68](https://github.com/sreerevanth/Credsbanking/issues/68). Each planned language has its own SWoC issue: Marathi [#22](https://github.com/sreerevanth/Credsbanking/issues/22), Tamil [#54](https://github.com/sreerevanth/Credsbanking/issues/54), Telugu [#55](https://github.com/sreerevanth/Credsbanking/issues/55), and [#69–#78](https://github.com/sreerevanth/Credsbanking/issues?q=is%3Aissue+label%3Atranslation) for the rest.
 
 ## 🌐 Landing page
 
@@ -186,7 +210,7 @@ Credsbanking/
 ├── credsbanking/
 │   ├── agent/
 │   │   ├── nlu.py             # English / Hindi / Hinglish understanding (amounts, trades, yes/no)
-│   │   ├── offline.py         # Setu offline agent: dialogue, follow-ups, tool calls
+│   │   ├── offline.py         # Offline agent (Maya, Asha): dialogue, follow-ups, tool calls
 │   │   └── claude_agent.py    # Optional Claude tool-use agent with offline fallback
 │   ├── documents.py           # PDF statements, quotation-photo OCR
 │   ├── statement.py           # CSV statements (simple + bank export formats)
@@ -199,10 +223,11 @@ Credsbanking/
 │   ├── api.py                 # REST API (FastAPI) for other channels
 │   ├── cli.py                 # `credsbanking` command line
 │   ├── rules_check.py         # Validator for data/schemes.json
+│   ├── assistants.py          # The named assistant for each language
 │   ├── demo_seed.py           # Six fictional businesses for the bank queue
 │   └── synthetic.py           # Synthetic statement generator
 ├── data/                      # schemes.json + synthetic statement (CSV/PDF) + quotation photo
-├── tests/                     # 63 tests
+├── tests/                     # 68 tests
 ├── research/                  # Problem, scheme rules, users, landscape, design decisions
 ├── site/                      # Landing page (static) + Playwright tests, deployed to GitHub Pages
 ├── .github/                   # CI, Pages deploy, label config, issue and PR templates

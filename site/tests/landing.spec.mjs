@@ -78,7 +78,7 @@ test('SWoC section links each difficulty level to its issues', async ({ page }) 
   for (const level of ['level1', 'level2', 'level3']) {
     await expect(page.locator(`#contribute a[href*="label%3A${level}"]`)).toHaveCount(1);
   }
-  await expect(page.locator('#contribute h2')).toContainText('60');
+  await expect(page.locator('#contribute h2')).toContainText('71');
 });
 
 test('every image has alt text and loads', async ({ page }) => {

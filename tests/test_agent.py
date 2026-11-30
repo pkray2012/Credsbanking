@@ -58,7 +58,7 @@ def test_hindi_conversation_reaches_results():
                           "नहीं", "नहीं", "18 या ज़्यादा", "हाँ", "नहीं"])
     assert any(r["kind"] == "schemes" for r in replies)
     assert agent.s.analysis.results[0].name.startswith(("पीएम", "मुद्रा"))
-    assert "समझ गया" in replies[0]["text"]
+    assert "समझ गई" in replies[0]["text"]  # Asha speaks in the feminine first person
 
 
 def test_demo_and_follow_up_questions():

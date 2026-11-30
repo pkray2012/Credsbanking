@@ -19,7 +19,7 @@ def test_home_renders():
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
     assert not at.exception
     labels = [b.label for b in at.button]
-    assert any("Chat with Setu" in l for l in labels)
+    assert any("Chat with Maya" in l for l in labels)
 
 
 @pytest.mark.parametrize("page", ["chat", "guided", "track", "officer"])

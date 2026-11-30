@@ -1,4 +1,4 @@
-"""Setu powered by Claude (optional).
+"""The Credsbanking assistant powered by Claude (optional). Persona names come from data/assistants.json.
 
 Same case state and the same deterministic tools as the offline agent. Claude handles
 the conversation (any phrasing, any mix of Hindi and English) and decides which tool to
@@ -20,6 +20,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Optional
 
+from ..assistants import assistant_for
 from ..case import analyze, build_package
 from ..schemes import load_rules
 from ..statement import read_statement
@@ -63,9 +64,14 @@ TOOLS = [
 
 def system_prompt(lang: str) -> str:
     language = "Hindi in Devanagari script (simple, everyday words)" if lang == "hi" else "simple English"
-    return f"""You are Setu, Credsbanking's assistant for small business owners in India (tailors, dairy farmers, kirana shops, repair shops and similar).
+    a = assistant_for(lang)
+    persona = f"{a['name']} ({a['name_native']})" if a["name_native"] != a["name"] else a["name"]
+    voice = ("You are a woman; in Hindi use feminine first-person verb forms (मैं देखती हूँ, समझ गई)."
+             if a["voice"] == "female" else "")
+    return f"""You are {persona}, Credsbanking's assistant for small business owners in India (tailors, dairy farmers, kirana shops, repair shops and similar).
 Your job: understand their business, read their statement through tools, find the loans and government schemes they qualify for, explain an honest readiness score, and prepare an application they approve.
 
+{voice}
 Reply in {language}. Short messages, one question at a time, warm and respectful. Use ₹ and Indian digit grouping (₹3,00,000).
 
 Hard rules:

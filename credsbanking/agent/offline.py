@@ -1,4 +1,4 @@
-"""Setu, the offline Credsbanking agent.
+"""The offline Credsbanking agent (Maya in English, Asha in Hindi; names in data/assistants.json).
 
 A conversational agent that needs no API key. It gathers facts through chat (English,
 Hindi or Hinglish), reads documents, calls the same deterministic tools as the rest of
@@ -17,6 +17,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Optional
 
+from ..assistants import assistant_name
 from ..case import Analysis, analyze, build_package
 from ..models import Applicant
 from ..schemes import load_rules
@@ -25,7 +26,7 @@ from .nlu import TRADE_SECTOR, VISHWAKARMA_TRADES, extract_facts, find_trade, no
 
 S = {
     "en": {
-        "hello": "Namaste! I'm **Setu**. I help small businesses find the loans and government schemes meant for them, and prepare the application.\n\nTell me what work you do and how much money you need. For example: *“I'm a tailor and need ₹3 lakh for machines.”*",
+        "hello": f"Namaste! I'm **{assistant_name('en')}**. I help small businesses find the loans and government schemes meant for them, and prepare the application.\n\nTell me what work you do and how much money you need. For example: *“I'm a tailor and need ₹3 lakh for machines.”*",
         "hello_quick": ["I'm a tailor and need ₹3 lakh", "Show me the demo (Sunita)", "Which schemes exist?", "Is my data safe?"],
         "q_trade": "What work do you do? For example tailoring, dairy, a kirana shop, or mobile repair.",
         "q_trade_quick": ["Tailor", "Dairy", "Kirana shop", "Mobile repair"],
@@ -80,7 +81,7 @@ S = {
         "new_words": {True: "new business", False: "already running"},
     },
     "hi": {
-        "hello": "नमस्ते! मैं **सेतु** हूँ। मैं छोटे कारोबारियों को उनके लिए बने लोन और सरकारी योजनाएँ ढूँढने और आवेदन तैयार करने में मदद करता हूँ।\n\nबताइए आप क्या काम करते हैं और आपको कितने पैसे चाहिए। जैसे: *“मैं दर्जी हूँ, मशीनों के लिए ₹3 लाख चाहिए।”*",
+        "hello": f"नमस्ते! मैं **{assistant_name('hi', native=True)}** हूँ। मैं छोटे कारोबारियों को उनके लिए बने लोन और सरकारी योजनाएँ ढूँढने और आवेदन तैयार करने में मदद करती हूँ।\n\nबताइए आप क्या काम करते हैं और आपको कितने पैसे चाहिए। जैसे: *“मैं दर्जी हूँ, मशीनों के लिए ₹3 लाख चाहिए।”*",
         "hello_quick": ["मैं दर्जी हूँ, ₹3 लाख चाहिए", "डेमो दिखाइए (सुनीता)", "कौन-सी योजनाएँ हैं?", "क्या मेरा डेटा सुरक्षित है?"],
         "q_trade": "आप क्या काम करते हैं? जैसे सिलाई, डेयरी, किराना दुकान या मोबाइल रिपेयर।",
         "q_trade_quick": ["दर्जी", "डेयरी", "किराना दुकान", "मोबाइल रिपेयर"],
@@ -88,7 +89,7 @@ S = {
         "q_amount_quick": ["₹50,000", "₹1 लाख", "₹3 लाख", "₹10 लाख"],
         "q_new": "आपका कारोबार पहले से चल रहा है, या आप नया शुरू कर रहे हैं?",
         "q_new_quick": ["पहले से चल रहा है", "नया शुरू कर रहे हैं"],
-        "q_statement": "कृपया अपना **बैंक या UPI स्टेटमेंट** (PDF या CSV) चैट के नीचे 📎 अपलोड बॉक्स से दें। मैं इसे सिर्फ़ इसी सेशन में पढ़ता हूँ; कुछ भी सेव नहीं होता।\n\nस्टेटमेंट पास नहीं है? सैंपल स्टेटमेंट इस्तेमाल करें।",
+        "q_statement": "कृपया अपना **बैंक या UPI स्टेटमेंट** (PDF या CSV) चैट के नीचे 📎 अपलोड बॉक्स से दें। मैं इसे सिर्फ़ इसी सेशन में पढ़ती हूँ; कुछ भी सेव नहीं होता।\n\nस्टेटमेंट पास नहीं है? सैंपल स्टेटमेंट इस्तेमाल करें।",
         "q_statement_quick": ["सैंपल स्टेटमेंट इस्तेमाल करें"],
         "q_udyam": "क्या आपका कारोबार **उद्यम** (मुफ़्त MSME पंजीकरण) पर पंजीकृत है?",
         "q_udyam_quick": ["हाँ", "नहीं", "पता नहीं"],
@@ -104,7 +105,7 @@ S = {
         "q_category_quick": ["मैं महिला हूँ", "SC/ST", "कोई नहीं", "छोड़ें"],
         "q_owner": "आवेदन पर कौन-सा नाम लिखा जाए?",
         "q_business": "और आपके कारोबार का नाम क्या है?",
-        "got": "समझ गया: {facts}।",
+        "got": "समझ गई: {facts}।",
         "statement_ok": "धन्यवाद! मैंने {name} से **{n} लेन-देन** पढ़े।",
         "analyzing": "यह रहा नतीजा। हर योजना के नतीजे के साथ उसका आधिकारिक नियम दिया है।",
         "after": "आगे क्या करना चाहेंगे?",
@@ -114,16 +115,16 @@ S = {
         "submitted": "भेज दिया! आपका रेफ़रेंस नंबर **{ref}** है। आप इसे कभी भी *आवेदन ट्रैक करें* पेज पर देख सकते हैं। बैंक के अपडेट वहीं दिखेंगे।",
         "quote_ok": "मैंने **{vendor}** का कोटेशन पढ़ा: कुल **{total}**। इसे आपके दस्तावेज़ों में जोड़ दिया है{amount_note}।",
         "quote_amount_note": " और आपकी लोन ज़रूरत {total} कर दी है",
-        "quote_fail": "उस फ़ोटो से कुल रक़म नहीं पढ़ पाया। अच्छी रोशनी में सीधी, साफ़ फ़ोटो लें।",
-        "unknown": "माफ़ कीजिए, समझ नहीं पाया। आप अपने कारोबार के बारे में बता सकते हैं, किसी योजना (मुद्रा, पीएम विश्वकर्मा, PMEGP, स्टैंड-अप इंडिया, CGTMSE) के बारे में पूछ सकते हैं, या पूछ सकते हैं कि कौन-से दस्तावेज़ चाहिए।",
+        "quote_fail": "उस फ़ोटो से कुल रक़म नहीं पढ़ पाई। अच्छी रोशनी में सीधी, साफ़ फ़ोटो लें।",
+        "unknown": "माफ़ कीजिए, समझ नहीं पाई। आप अपने कारोबार के बारे में बता सकते हैं, किसी योजना (मुद्रा, पीएम विश्वकर्मा, PMEGP, स्टैंड-अप इंडिया, CGTMSE) के बारे में पूछ सकते हैं, या पूछ सकते हैं कि कौन-से दस्तावेज़ चाहिए।",
         "privacy": "आपका स्टेटमेंट **सिर्फ़ इसी सेशन में** पढ़ा जाता है, योजनाएँ जाँचने और आवेदन बनाने के लिए। जब तक आप *मंज़ूर करें और बैंक को भेजें* नहीं दबाते, कुछ भी सेव या साझा नहीं होता। आपका लिंग, जाति वर्ग और जगह **सिर्फ़** उन योजनाओं के लिए इस्तेमाल होते हैं जो क़ानून के तहत कुछ समूहों के लिए हैं, और आपके स्कोर में **कभी नहीं**।",
-        "schemes_list": "मैं ये योजनाएँ जाँचता हूँ:\n\n{rows}\n\nअपने कारोबार के बारे में बताइए, मैं देखूँगा कौन-सी आपके लिए सही हैं।",
+        "schemes_list": "मैं ये योजनाएँ जाँचती हूँ:\n\n{rows}\n\nअपने कारोबार के बारे में बताइए, मैं देखूँगी कौन-सी आपके लिए सही हैं।",
         "why_not_none": "वह योजना आपके लिए बाहर नहीं हुई है।",
         "why_not": "**{name}** आपके लिए सही नहीं है, क्योंकि:\n\n{rows}",
         "need_more": "पहले कुछ जानकारी चाहिए।",
         "improve": "स्कोर बढ़ाने के सबसे आसान तरीक़े:\n\n{rows}",
         "improve_none": "आपका स्कोर हर पहलू में पहले से सबसे ऊपर है।",
-        "docs": "आपके आवेदन के लिए:\n\n{rows}\n\nआप मशीन या माल के **कोटेशन की फ़ोटो** अपलोड कर सकते हैं, मैं उसे पढ़ लूँगा।",
+        "docs": "आपके आवेदन के लिए:\n\n{rows}\n\nआप मशीन या माल के **कोटेशन की फ़ोटो** अपलोड कर सकते हैं, मैं उसे पढ़ लूँगी।",
         "emi": "आपकी सुझाई गई योजना:\n\n{rows}\n\nकुल अनुमानित किस्त: **{emi} महीना**। अंतिम ब्याज दर बैंक तय करेगा।",
         "restart": "ठीक है, फिर से शुरू करते हैं।",
         "status_words": {"eligible": "✅ आप पात्र हैं", "needs_info": "🟡 शायद, एक जवाब चाहिए", "not_fit": "❌ उपयुक्त नहीं"},
