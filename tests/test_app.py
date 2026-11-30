@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.fixture(autouse=True)
 def temp_db(tmp_path, monkeypatch):
-    monkeypatch.setenv("CREDITSETU_DB", str(tmp_path / "ui.db"))
+    monkeypatch.setenv("CREDSBANKING_DB", str(tmp_path / "ui.db"))
     monkeypatch.chdir(ROOT)
 
 
@@ -19,7 +19,7 @@ def test_home_renders():
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
     assert not at.exception
     labels = [b.label for b in at.button]
-    assert any("Chat with Setu" in l for l in labels)
+    assert any("Chat with Maya" in l for l in labels)
 
 
 @pytest.mark.parametrize("page", ["chat", "guided", "track", "officer"])
@@ -67,12 +67,12 @@ def test_officer_queue_is_seeded():
         officer.render()
     at = AppTest.from_function(script, default_timeout=60).run()
     assert not at.exception
-    from creditsetu import store
+    from credsbanking import store
     assert store.count() >= 6
 
 
 def test_officer_page_locks_with_pin(monkeypatch):
-    monkeypatch.setenv("CREDITSETU_OFFICER_PIN", "2468")
+    monkeypatch.setenv("CREDSBANKING_OFFICER_PIN", "2468")
 
     def script():
         import sys

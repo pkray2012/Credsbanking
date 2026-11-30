@@ -9,10 +9,11 @@ import re
 import pandas as pd
 import streamlit as st
 
-from creditsetu.agent.offline import CaseState
-from creditsetu.case import analyze
-from creditsetu.schemes import load_rules
-from creditsetu.score import MONTHS_HI, _inr
+from credsbanking.agent.offline import CaseState
+from credsbanking.assistants import assistant_name
+from credsbanking.case import analyze
+from credsbanking.schemes import load_rules
+from credsbanking.score import MONTHS_HI, _inr
 
 CSS = """
 <style>
@@ -74,13 +75,13 @@ div[data-testid="stChatMessage"] { background: transparent; }
 
 UI = {
     "en": {
-        "nav_home": "Home", "nav_chat": "Ask Setu", "nav_guided": "Guided check", "nav_track": "Track application",
+        "nav_home": "Home", "nav_chat": f"Ask {assistant_name('en')}", "nav_guided": "Guided check", "nav_track": "Track application",
         "nav_officer": "Bank officer",
         "lang": "Language / भाषा",
         "privacy_note": "Your data stays in this session. Nothing is stored or sent until you approve an application.",
         "reset": "Start over and clear my data",
         "ai_mode": "AI mode",
-        "ai_help": "Paste an Anthropic API key to let Claude run the conversation. Without a key, Setu's built-in offline agent handles everything.",
+        "ai_help": "Paste an Anthropic API key to let Claude run the conversation. Without a key, the built-in offline agent handles everything.",
         "ai_key": "Anthropic API key (optional)",
         "mode_claude": "Claude agent", "mode_offline": "Offline agent",
         # cards
@@ -101,13 +102,13 @@ UI = {
         "doc_icons": {"have": "✅", "missing": "⬜", "ready": "✨"},
     },
     "hi": {
-        "nav_home": "होम", "nav_chat": "सेतु से पूछें", "nav_guided": "चरण-दर-चरण जाँच", "nav_track": "आवेदन ट्रैक करें",
+        "nav_home": "होम", "nav_chat": f"{assistant_name('hi', native=True)} से पूछें", "nav_guided": "चरण-दर-चरण जाँच", "nav_track": "आवेदन ट्रैक करें",
         "nav_officer": "बैंक अधिकारी",
         "lang": "Language / भाषा",
         "privacy_note": "आपका डेटा इसी सेशन में रहता है। आवेदन मंज़ूर करने तक कुछ भी सेव या भेजा नहीं जाता।",
         "reset": "फिर से शुरू करें और मेरा डेटा मिटाएँ",
         "ai_mode": "AI मोड",
-        "ai_help": "Claude से बातचीत चलवाने के लिए Anthropic API key डालें। key के बिना सेतु का ऑफ़लाइन एजेंट सब संभालता है।",
+        "ai_help": "Claude से बातचीत चलवाने के लिए Anthropic API key डालें। key के बिना बिल्ट-इन ऑफ़लाइन एजेंट सब संभालता है।",
         "ai_key": "Anthropic API key (वैकल्पिक)",
         "mode_claude": "Claude एजेंट", "mode_offline": "ऑफ़लाइन एजेंट",
         "avg_in": "हर महीने औसतन आने वाला पैसा", "avg_surplus": "हर महीने औसतन बचत",
@@ -131,8 +132,8 @@ UI = {
 DOC_LABELS_HI = {"aadhaar": "आधार कार्ड", "pan": "PAN कार्ड", "bank_statement": "पिछले 6–12 महीने का बैंक स्टेटमेंट",
                  "business_proof": "कारोबार के पते का सबूत (किरायानामा या बिजली बिल)", "photo": "हाल की पासपोर्ट फ़ोटो",
                  "udyam": "उद्यम पंजीकरण प्रमाणपत्र (या उद्यम असिस्ट)", "quotation": "मशीन या माल का कोटेशन",
-                 "vishwakarma_cert": "पीएम विश्वकर्मा प्रमाणपत्र और ट्रेनिंग", "cashflow_summary": "नकदी प्रवाह का सारांश (CreditSetu बनाएगा)",
-                 "project_report": "छोटी प्रोजेक्ट रिपोर्ट (CreditSetu बनाएगा)"}
+                 "vishwakarma_cert": "पीएम विश्वकर्मा प्रमाणपत्र और ट्रेनिंग", "cashflow_summary": "नकदी प्रवाह का सारांश (Credsbanking बनाएगा)",
+                 "project_report": "छोटी प्रोजेक्ट रिपोर्ट (Credsbanking बनाएगा)"}
 
 
 def lang() -> str:
@@ -261,8 +262,8 @@ def render_application(pkg, key: str, on_submit) -> None:
     if st.session_state.get(sent_key):
         st.success(u("sent").format(ref=st.session_state[sent_key]))
         c1, c2 = st.columns(2)
-        c1.download_button(u("dl_md"), pkg.draft_md, file_name="creditsetu_application.md", key=f"dlm_{key}", width="stretch")
-        c2.download_button(u("dl_json"), pkg.file_json, file_name="creditsetu_loan_file.json", key=f"dlj_{key}", width="stretch")
+        c1.download_button(u("dl_md"), pkg.draft_md, file_name="credsbanking_application.md", key=f"dlm_{key}", width="stretch")
+        c2.download_button(u("dl_json"), pkg.file_json, file_name="credsbanking_loan_file.json", key=f"dlj_{key}", width="stretch")
         return
     ok = st.checkbox(u("approve_box"), key=f"ok_{key}")
     if st.button(u("approve_btn"), type="primary", disabled=not ok, key=f"send_{key}"):

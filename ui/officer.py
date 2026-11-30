@@ -1,4 +1,4 @@
-"""Bank officer workspace: the lender side of CreditSetu."""
+"""Bank officer workspace: the lender side of Credsbanking."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from datetime import datetime
 import pandas as pd
 import streamlit as st
 
-from creditsetu import demo_seed, store
-from creditsetu.score import _inr
+from credsbanking import demo_seed, store
+from credsbanking.score import _inr
 from ui.common import lang
 
 T = {
@@ -69,8 +69,8 @@ def _ago(iso: str) -> str:
 
 
 def officer_pin() -> str:
-    """The PIN that guards this page, from ``CREDITSETU_OFFICER_PIN``. Empty means demo mode (no lock)."""
-    return os.environ.get("CREDITSETU_OFFICER_PIN", "").strip()
+    """The PIN that guards this page, from ``CREDSBANKING_OFFICER_PIN``. Empty means demo mode (no lock)."""
+    return os.environ.get("CREDSBANKING_OFFICER_PIN", "").strip()
 
 
 def _unlocked(t: dict) -> bool:

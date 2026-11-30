@@ -1,21 +1,24 @@
-"""Chat with Setu: the agent experience."""
+"""Chat with the assistant (Maya in English, Asha in Hindi): the agent experience."""
 
 from __future__ import annotations
 
 import streamlit as st
 
-from creditsetu.agent.claude_agent import ClaudeAgent
-from creditsetu.agent.offline import OfflineAgent
-from creditsetu.documents import read_quotation_image, read_statement_file
+from credsbanking.agent.claude_agent import ClaudeAgent
+from credsbanking.agent.offline import OfflineAgent
+from credsbanking.assistants import assistant_name
+from credsbanking.documents import read_quotation_image, read_statement_file
 from ui.common import api_key, case, lang, render_application, render_profile, render_schemes, render_score, u
 
+EN, HI = assistant_name("en"), assistant_name("hi", native=True)
+
 TEXT = {
-    "en": {"title": "Ask Setu", "sub": "Chat in English, Hindi or Hinglish. Attach a bank statement (PDF/CSV) or a photo of a quotation with the 📎 button.",
+    "en": {"title": f"Ask {EN}", "sub": "Chat in English, Hindi or Hinglish. Attach a bank statement (PDF/CSV) or a photo of a quotation with the 📎 button.",
            "placeholder": "Type here… e.g. “I'm a tailor and need ₹3 lakh”", "reading": "Reading your document…",
-           "bad_file": "I couldn't read that file: {e}", "you_sent": "📎 Sent {name}", "thinking": "Setu is thinking…"},
-    "hi": {"title": "सेतु से पूछें", "sub": "हिंदी, अंग्रेज़ी या हिंग्लिश में बात करें। 📎 बटन से बैंक स्टेटमेंट (PDF/CSV) या कोटेशन की फ़ोटो लगाएँ।",
+           "bad_file": "I couldn't read that file: {e}", "you_sent": "📎 Sent {name}", "thinking": f"{EN} is thinking…"},
+    "hi": {"title": f"{HI} से पूछें", "sub": "हिंदी, अंग्रेज़ी या हिंग्लिश में बात करें। 📎 बटन से बैंक स्टेटमेंट (PDF/CSV) या कोटेशन की फ़ोटो लगाएँ।",
            "placeholder": "यहाँ लिखें… जैसे “मैं दर्जी हूँ, ₹3 लाख चाहिए”", "reading": "आपका दस्तावेज़ पढ़ रहे हैं…",
-           "bad_file": "वह फ़ाइल नहीं पढ़ पाया: {e}", "you_sent": "📎 {name} भेजा", "thinking": "सेतु सोच रहा है…"},
+           "bad_file": "वह फ़ाइल नहीं पढ़ पाई: {e}", "you_sent": "📎 {name} भेजा", "thinking": f"{HI} सोच रही है…"},
 }
 
 

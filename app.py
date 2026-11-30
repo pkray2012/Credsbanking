@@ -1,4 +1,4 @@
-"""CreditSetu – the bridge to formal credit for India's small businesses.
+"""Credsbanking – the bridge to formal credit for India's small businesses.
 
 Run:  streamlit run app.py
 """
@@ -7,9 +7,9 @@ from __future__ import annotations
 
 import streamlit as st
 
-st.set_page_config(page_title="CreditSetu", page_icon="🌉", layout="wide")
+st.set_page_config(page_title="Credsbanking", page_icon="🌉", layout="wide")
 
-from creditsetu import demo_seed  # noqa: E402
+from credsbanking import demo_seed  # noqa: E402
 from ui import chat, guided, home, officer, track  # noqa: E402
 from ui.common import CSS, UI, api_key, lang  # noqa: E402
 
