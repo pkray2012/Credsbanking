@@ -92,11 +92,11 @@ Credsbanking is a **borrower-side agent** with a **lender-side workspace**. One 
 
 | Home | Chat with Maya |
 |---|---|
-| ![Home](docs/screenshots/home.png) | ![Chat](docs/screenshots/chat.png) |
+| ![Credsbanking home screen with the hero banner, Chat with Maya and guided-check buttons, credit-gap statistics and four 'How it works' steps](docs/screenshots/home.png) | ![Ask Maya chat screen showing a sample conversation about demo business Sunita with cash-flow figures and the message input](docs/screenshots/chat.png) |
 | **Every scheme with its source** | **Chat with Asha in Hindi** |
-| ![Schemes in chat](docs/screenshots/chat-schemes.png) | ![Hindi chat](docs/screenshots/chat-hindi.png) |
+| ![Ask Maya chat screen showing a monthly money-in/money-out bar chart, a suggested loan plan and an eligible MUDRA Kishore scheme card](docs/screenshots/chat-schemes.png) | ![Ask Asha chat screen in Hindi showing Asha's greeting in Devanagari, the Sunita demo and her average money-in, savings and customer figures](docs/screenshots/chat-hindi.png) |
 | **Bank officer queue** | **Bank officer file view** |
-| ![Bank queue](docs/screenshots/bank-queue.png) | ![Bank file](docs/screenshots/bank-file.png) |
+| ![Bank officer workspace showing the incoming owner-approved files table with reference, business, amount, readiness score, status and missing documents](docs/screenshots/bank-queue.png) | ![Open owner-approved loan file for Sunita Tailoring Works showing the readiness score, the requested PM Vishwakarma and MUDRA Kishore plan, and the summary tab](docs/screenshots/bank-file.png) |
 
 > All demo data is **synthetic**: a 14-month statement for Sunita, a PDF version of it, a quotation photo, and six fictional businesses in the bank queue.
 
